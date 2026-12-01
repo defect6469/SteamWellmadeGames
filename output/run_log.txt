@@ -1,0 +1,150 @@
+[로드] 가공 데이터 사용: games_processed.csv
+
+======================================================================
+가설 1. 장르별 숨은 명작 / 대중 명작 비율 (평가 우수 게임 기준, %)
+======================================================================
+group                  total  hidden  popular  hidden_rate  popular_rate  p_value
+genre                                                                            
+Casual                  6028    4082      296       67.717         4.910    0.000
+Sports                   632     409       53       64.715         8.386    0.034
+Early Access             978     619       67       63.292         6.851    0.000
+Indie                  11876    7392      880       62.243         7.410    0.000
+Adventure               7455    4467      723       59.920         9.698    0.003
+Simulation              3605    2073      400       57.503        11.096    0.078
+Racing                   511     283       50       55.382         9.785    1.000
+RPG                     3578    1946      442       54.388        12.353    0.000
+Action                  6581    3576      983       54.338        14.937    0.000
+Strategy                3237    1672      413       51.653        12.759    0.000
+Free To Play            1264     561      178       44.383        14.082    0.000
+Massively Multiplayer    198      78       67       39.394        33.838    0.000
+[그래프] h1_genre.png
+
+======================================================================
+가설 2. 가격·언어·플랫폼 비교 (숨은 명작 vs 대중 명작)
+======================================================================
+                   hidden_median  popular_median  hidden_mean  popular_mean  p_value
+variable                                                                            
+Price                      3.990           4.990        5.611         7.106    0.000
+num_languages              2.000           9.000        4.699         9.459    0.000
+num_key_languages          2.000           6.000        3.144         5.520    0.000
+num_platforms              1.000           1.000        1.470         1.644    0.000
+access_score               1.125           1.500        1.102         1.480    0.000 
+
+                  hidden_%  popular_%  p_value
+variable                                      
+is_free              9.430     14.319    0.000
+supports_korean     21.414     46.348    0.000
+supports_chinese    41.679     57.677    0.000
+multiplayer         16.541     47.096    0.000
+[그래프] h2_price.png
+[그래프] h2_languages.png
+
+접근성 점수 구간별 숨은 명작 비율
+               total  hidden_rate
+access_score                    
+0-0.5           980       68.673
+0.5-1          5251       69.396
+1-1.5          4848       56.786
+1.5-2          3490       54.785
+2-3            2150       39.442
+[그래프] access_score.png
+
+======================================================================
+가설 3. 출시 시기 비교
+======================================================================
+                     hidden_median  popular_median  hidden_mean  popular_mean  p_value
+variable                                                                              
+release_year             2,021.000       2,017.000    2,020.695     2,016.952    0.000
+years_since_release          4.363           8.151        4.786         8.502    0.000
+
+출시 연도별 숨은 명작 비율
+               total  hidden_rate
+release_year                    
+2014            526       26.046
+2015            734       42.234
+2016           1089       43.802
+2017           1203       57.772
+2018           1281       58.860
+2019           1354       63.368
+2020           1619       59.852
+2021           1558       61.746
+2022           1495       65.151
+2023           1697       66.352
+2024           2153       75.151
+2025           1064       76.880
+[그래프] h3_release_year.png
+
+======================================================================
+종합. 로지스틱 회귀 표준화 계수 (+ 숨은 명작 쪽, - 대중 명작 쪽)
+======================================================================
+years_since_release   -1.278
+num_languages         -0.705
+is_free               -0.422
+multiplayer           -0.399
+Price                 -0.399
+genre_Action          -0.329
+supports_chinese      -0.326
+genre_RPG             -0.296
+genre_Simulation      -0.252
+supports_korean       -0.220
+num_platforms         -0.144
+genre_Strategy        -0.096
+genre_Indie            0.235
+genre_Casual           0.466
+dtype: float64 
+분류 정확도: 0.827
+[그래프] logistic_coef.png
+
+======================================================================
+보정. 출시 3년 이상 경과 게임만으로 재분석
+======================================================================
+group
+other      42189
+hidden      6265
+middle      4017
+popular     1519 
+
+               hidden_median  popular_median  hidden_mean  popular_mean  p_value
+variable                                                                        
+Price                  2.990           4.190        4.722         6.053    0.000
+num_languages          2.000           9.000        4.157         9.142    0.000
+                  hidden_%  popular_%  p_value
+variable                                      
+supports_korean     16.824     42.791    0.000
+supports_chinese    33.264     53.588    0.000
+multiplayer         16.744     46.939    0.000
+
+로지스틱 계수 (3년 이상)
+ years_since_release   -1.063
+num_languages         -0.783
+is_free               -0.444
+multiplayer           -0.355
+genre_Action          -0.345
+supports_chinese      -0.313
+genre_RPG             -0.292
+Price                 -0.260
+genre_Simulation      -0.253
+supports_korean       -0.211
+num_platforms         -0.169
+genre_Strategy        -0.106
+genre_Indie            0.344
+genre_Casual           0.503
+dtype: float64 
+분류 정확도: 0.823
+
+======================================================================
+사례. 숨은 명작 예시 (리뷰 500개 이상, 긍정 비율 순)
+======================================================================
+                                          Name  release_year  Price  positive_ratio  total_reviews  owners_low  owners_high  num_languages                                  Genres
+                                   Kabuto Park          2025  3.990          99.903           1036       20000        50000              1    Casual,Indie,RPG,Simulation,Strategy
+Aokana - Four Rhythms Across the Blue - EXTRA2          2022 17.490          99.607           1781       20000        50000              4                 Adventure,Casual,Sports
+                                   Beastieball          2024 21.240          99.572           1168       20000        50000              3 Adventure,Indie,RPG,Sports,Early Access
+                                    Seal World          2023  3.990          99.555            899       20000        50000              2                                  Casual
+                          A Tower Full of Cats          2024  4.190          99.492           1969       20000        50000             14                        Adventure,Casual
+                          Don't Escape Trilogy          2019  1.240          99.442            538       20000        50000              1                         Adventure,Indie
+                               Great God Grove          2024 11.990          99.336           1204       20000        50000              1                  Adventure,Casual,Indie
+                       her tears were my light          2022  2.540          99.332            599       20000        50000             21                              Simulation
+         Duck Detective: The Ghost of Glamping          2025  7.990          99.230            909       20000        50000              4                  Adventure,Casual,Indie
+                   Deadeye Deepfake Simulacrum          2025  9.740          99.182            611       20000        50000              1             Action,Indie,RPG,Simulation
+
+완료. 결과는 /home/claude/steam/output 에 저장되었습니다.
