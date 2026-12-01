@@ -153,13 +153,15 @@ def run():
     df = add_features(df)
     df = classify(df)
 
-    out_cols = ["AppID", "Name", "release_date", "release_year", "years_since_release",
+    # 출시일(release_date)은 연도와 경과 연수 계산에만 쓰고 저장하지 않는다
+    out_cols = ["AppID", "Name", "release_year", "years_since_release",
                 "Price", "is_free", "owners_low", "owners_high", "owners_mid",
                 "Positive", "Negative", "total_reviews", "positive_ratio",
                 "Genres", "num_languages", "num_key_languages", "supports_korean",
                 "supports_chinese", "num_platforms", "multiplayer", "access_score", "group"]
     PROCESSED_CSV.parent.mkdir(parents=True, exist_ok=True)
-    df[out_cols].to_csv(PROCESSED_CSV, index=False)
+    # utf-8-sig: 한국어 엑셀에서 열어도 일본어·중국어 게임 이름이 깨지지 않게 저장
+    df[out_cols].to_csv(PROCESSED_CSV, index=False, encoding="utf-8-sig")
     print(f"[저장] {PROCESSED_CSV} ({len(df):,}행)")
     return df[out_cols]
 
