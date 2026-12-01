@@ -34,8 +34,8 @@ Steam 게임 약 12만 개의 데이터에서 평가가 우수한 게임을 아�
 Python 3.10 이상에서 동작을 확인했다.
 
 ```bash
-git clone <이 저장소 주소>
-cd <저장소 폴더>
+git clone https://github.com/defect6469/SteamWellmadeGames.git
+cd SteamWellmadeGames
 python -m venv venv
 # Windows: venv\Scripts\activate   /  Mac·Linux: source venv/bin/activate
 pip install -r requirements.txt
